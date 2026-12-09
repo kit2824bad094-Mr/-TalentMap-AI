@@ -1,0 +1,221 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * TalentMap AI design system — premium light enterprise SaaS.
+ * Palette comes from the brand mark: navy for trust, teal-green for growth,
+ * amber for highlights/gaps, red for warnings only.
+ * All colors are oklch semantic tokens. Never hardcode colors in components.
+ */
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-soft-foreground: var(--primary-soft-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-soft: var(--warning-soft);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --shadow-card: 0 1px 2px oklch(0.3 0.05 256 / 0.05), 0 1px 3px oklch(0.3 0.05 256 / 0.04);
+  --shadow-raised: 0 1px 2px oklch(0.3 0.05 256 / 0.06), 0 8px 24px -8px oklch(0.3 0.05 256 / 0.14);
+  --shadow-panel: 0 24px 48px -24px oklch(0.3 0.05 256 / 0.25);
+}
+
+:root {
+  --radius: 0.625rem;
+
+  --background: oklch(0.985 0.003 247);
+  --foreground: oklch(0.21 0.031 258);
+  --surface: oklch(1 0 0);
+  --surface-foreground: oklch(0.21 0.031 258);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.21 0.031 258);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.21 0.031 258);
+
+  --primary: oklch(0.36 0.072 256);
+  --primary-foreground: oklch(0.985 0.004 250);
+  --primary-soft: oklch(0.945 0.018 256);
+  --primary-soft-foreground: oklch(0.4 0.07 256);
+
+  --secondary: oklch(0.968 0.006 247);
+  --secondary-foreground: oklch(0.3 0.04 256);
+  --muted: oklch(0.968 0.006 247);
+  --muted-foreground: oklch(0.52 0.025 256);
+  --accent: oklch(0.945 0.018 256);
+  --accent-foreground: oklch(0.4 0.07 256);
+
+  --success: oklch(0.56 0.095 165);
+  --success-foreground: oklch(0.99 0.004 165);
+  --success-soft: oklch(0.945 0.032 165);
+  --warning: oklch(0.73 0.135 78);
+  --warning-foreground: oklch(0.99 0.004 80);
+  --warning-soft: oklch(0.96 0.045 80);
+  --destructive: oklch(0.58 0.222 25);
+  --destructive-foreground: oklch(0.99 0.004 25);
+
+  --border: oklch(0.923 0.008 250);
+  --border-strong: oklch(0.87 0.012 252);
+  --input: oklch(0.905 0.01 250);
+  --ring: oklch(0.36 0.072 256);
+
+  --chart-1: oklch(0.36 0.072 256);
+  --chart-2: oklch(0.56 0.095 165);
+  --chart-3: oklch(0.73 0.135 78);
+  --chart-4: oklch(0.52 0.06 215);
+  --chart-5: oklch(0.66 0.09 178);
+
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.32 0.03 256);
+  --sidebar-primary: oklch(0.36 0.072 256);
+  --sidebar-primary-foreground: oklch(0.985 0.004 250);
+  --sidebar-accent: oklch(0.955 0.016 256);
+  --sidebar-accent-foreground: oklch(0.38 0.07 256);
+  --sidebar-border: oklch(0.928 0.008 250);
+  --sidebar-ring: oklch(0.36 0.072 256);
+}
+
+.dark {
+  --background: oklch(0.19 0.026 259);
+  --foreground: oklch(0.97 0.004 250);
+  --surface: oklch(0.24 0.03 259);
+  --surface-foreground: oklch(0.97 0.004 250);
+  --card: oklch(0.24 0.03 259);
+  --card-foreground: oklch(0.97 0.004 250);
+  --popover: oklch(0.24 0.03 259);
+  --popover-foreground: oklch(0.97 0.004 250);
+  --primary: oklch(0.72 0.06 256);
+  --primary-foreground: oklch(0.18 0.04 258);
+  --primary-soft: oklch(0.3 0.05 258);
+  --primary-soft-foreground: oklch(0.86 0.04 256);
+  --secondary: oklch(0.29 0.03 259);
+  --secondary-foreground: oklch(0.97 0.004 250);
+  --muted: oklch(0.29 0.03 259);
+  --muted-foreground: oklch(0.72 0.02 256);
+  --accent: oklch(0.3 0.05 258);
+  --accent-foreground: oklch(0.88 0.04 256);
+  --success: oklch(0.66 0.1 165);
+  --success-foreground: oklch(0.17 0.03 165);
+  --success-soft: oklch(0.3 0.055 165);
+  --warning: oklch(0.78 0.125 80);
+  --warning-foreground: oklch(0.2 0.03 72);
+  --warning-soft: oklch(0.32 0.055 74);
+  --destructive: oklch(0.68 0.19 25);
+  --destructive-foreground: oklch(0.17 0.03 25);
+  --border: oklch(1 0 0 / 12%);
+  --border-strong: oklch(1 0 0 / 20%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.72 0.06 256);
+  --sidebar: oklch(0.22 0.028 259);
+  --sidebar-foreground: oklch(0.93 0.006 250);
+  --sidebar-primary: oklch(0.72 0.06 256);
+  --sidebar-primary-foreground: oklch(0.18 0.04 258);
+  --sidebar-accent: oklch(0.3 0.05 258);
+  --sidebar-accent-foreground: oklch(0.9 0.04 256);
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: oklch(0.72 0.06 256);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.017em;
+    font-weight: 650;
+  }
+}
+
+/* Panel: the primary content container used across the product. */
+@utility panel {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+}
+
+/* Subtle enterprise section label. */
+@utility eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+}
+
+/* Understated glass header used for sticky bars. */
+@utility glass-bar {
+  background-color: color-mix(in oklab, var(--color-surface) 82%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+@utility grid-faint {
+  background-image:
+    linear-gradient(to right, var(--color-border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-border) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black, transparent 75%);
+}
